@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kelly's Stardew Valley Complete Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Light Mode */
+    --bg-light: #fafbfc;
+    --bg-secondary-light: #ffffff;
+    --bg-tertiary-light: #f5f5f5;
+    --text-primary-light: #1a1a1a;
+    --text-secondary-light: #7a8a9a;
+    --border-light: #e8eaed;
+    --accent-light: #0066cc;
+    --accent-hover-light: #0052a3;
+    
+    /* Dark Mode */
+    --bg-dark: #0f1419;
+    --bg-secondary-dark: #1a1f2e;
+    --bg-tertiary-dark: #252d3d;
+    --text-primary-dark: #f5f7fa;
+    --text-secondary-dark: #a0aab5;
+    --border-dark: #3a4251;
+    --accent-dark: #00d4ff;
+    --accent-hover-dark: #00b8e6;
+    
+    /* Default to Light */
+    --bg: var(--bg-light);
+    --bg-secondary: var(--bg-secondary-light);
+    --bg-tertiary: var(--bg-tertiary-light);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --border: var(--border-light);
+    --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
+    
+    --font-sans: 'Poppins', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html.dark-mode {
+    --bg: var(--bg-dark);
+    --bg-secondary: var(--bg-secondary-dark);
+    --bg-tertiary: var(--bg-tertiary-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    padding: 0;
+    transition: background 0.3s ease, color 0.3s ease;
+    font-weight: 400;
+  }
+
+  .header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background 0.3s, border 0.3s;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: var(--font-sans);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.2px;
+  }
+
+  .theme-toggle {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .theme-toggle:hover {
+    background: var(--border);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px 16px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-tab.active {
+    color: var(--accent);
+  }
+
+  .nav-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -17px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .search-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--text-primary);
+    width: 100%;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    text-transform: capitalize;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .view-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .view-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .view-btn {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .view-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .view-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .sort-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .sort-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .sort-select {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+
+  .sort-select:hover {
+    border-color: var(--accent);
+  }
+
+  .sort-select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* GRID VIEW */
+  .crops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .crop-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .crop-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-secondary);
+  }
+
+  .crop-image {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .crop-name {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .crop-season {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--bg);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .crop-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .crop-stat:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .crop-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .crop-value {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* TABLE VIEW */
+  .crops-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .crops-table thead {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .crops-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-sans);
+    border-right: 1px solid var(--border);
+  }
+
+  .crops-table th:last-child {
+    border-right: none;
+  }
+
+  .crops-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .crops-table td:last-child {
+    border-right: none;
+  }
+
+  .crops-table tr:hover {
+    background: var(--bg);
+  }
+
+  .table-image {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* NPC CARDS */
+  .npcs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .npc-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .npc-card:hover {
+    border-color: var(--accent);
+  }
+
+  .npc-header {
+    background: var(--bg-secondary);
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .npc-name {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .npc-info {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .npc-gifts {
+    padding: 16px;
+  }
+
+  .gift-category {
+    margin-bottom: 14px;
+  }
+
+  .gift-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .gift-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .gift-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--text-primary);
+  }
+
+  .gift-item.love {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: transparent;
+    font-weight: 600;
+  }
+
+  .gift-item.hate {
+    border-color: #d32f2f;
+    color: #d32f2f;
+    opacity: 0.7;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+  }
+
+  .empty-state-text {
+    font-size: 14px;
+  }
+
+  .comparison-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .comparison-modal.active {
+    display: flex;
+  }
+
+  .comparison-content {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 1200px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .comparison-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .comparison-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .comparison-title {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .comparison-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .comparison-item-name {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .comparison-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comparison-stat:last-child {
+    border-bottom: none;
+  }
+
+  .comparison-label {
+    color: var(--text-secondary);
+  }
+
+  .comparison-value {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .comparison-clear {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+
+  .comparison-clear:hover {
+    border-color: #d32f2f;
+    color: #d32f2f;
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      padding: 16px 20px;
+    }
+
+    .container {
+      padding: 20px 16px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .crops-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .npcs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .comparison-content {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="logo">Kelly's Stardew Valley</div>
+      <div class="logo-sub">Complete Cheat Sheet</div>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+</div>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('crops')">Crops</button>
+    <button class="nav-tab" onclick="switchTab('fishing')">Fishing</button>
+    <button class="nav-tab" onclick="switchTab('mining')">Mining</button>
+    <button class="nav-tab" onclick="switchTab('skills')">Skills</button>
+    <button class="nav-tab" onclick="switchTab('animals')">Animals</button>
+    <button class="nav-tab" onclick="switchTab('marriage')">Marriage</button>
+    <button class="nav-tab" onclick="switchTab('bundles')">Bundles</button>
+    <button class="nav-tab" onclick="switchTab('festivals')">Festivals</button>
+    <button class="nav-tab" onclick="switchTab('secrets')">Secret Notes</button>
+    <button class="nav-tab" onclick="switchTab('npcs')">NPCs</button>
+  </div>
+
+  <!-- CROPS SECTION -->
+  <div id="crops" class="section active">
+    <div class="card">
+      <input type="text" class="search-box" id="cropSearch" placeholder="Search crops..." />
+      
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterSeason('all', this)">All Seasons</button>
+        <button class="filter-btn" onclick="filterSeason('spring', this)">Spring</button>
+        <button class="filter-btn" onclick="filterSeason('summer', this)">Summer</button>
+        <button class="filter-btn" onclick="filterSeason('fall', this)">Fall</button>
+        <button class="filter-btn" onclick="filterSeason('winter', this)">Winter</button>
+      </div>
+
+      <div class="view-controls">
+        <span class="view-label">View:</span>
+        <button class="view-btn active" onclick="setCropView('grid')">Card</button>
+        <button class="view-btn" onclick="setCropView('table')">Table</button>
+        <button class="view-btn" id="compareBtn" onclick="openComparison()">Compare (0/4)</button>
+      </div>
+
+      <div id="sortCropContainer" class="sort-controls" style="display: none;">
+        <span class="sort-label">Sort:</span>
+        <select class="sort-select" id="cropSort" onchange="renderCrops()">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="season">Season</option>
+          <option value="seedcost-asc">Seed Cost (↑)</option>
+          <option value="seedcost-desc">Seed Cost (↓)</option>
+          <option value="growtime-asc">Grow Time (↑)</option>
+          <option value="growtime-desc">Grow Time (↓)</option>
+          <option value="rawprice-desc">Price (↓)</option>
+          <option value="kegprice-desc">Keg Price (↓)</option>
+        </select>
+      </div>
+
+      <div id="cropsContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- FISHING SECTION -->
+  <div id="fishing" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="fishSearch" placeholder="Search fish..." />
+      
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterFishSeason('all', this)">All Seasons</button>
+        <button class="filter-btn" onclick="filterFishSeason('spring', this)">Spring</button>
+        <button class="filter-btn" onclick="filterFishSeason('summer', this)">Summer</button>
+        <button class="filter-btn" onclick="filterFishSeason('fall', this)">Fall</button>
+        <button class="filter-btn" onclick="filterFishSeason('winter', this)">Winter</button>
+      </div>
+
+      <div class="view-controls">
+        <span class="view-label">View:</span>
+        <button class="view-btn active" onclick="setFishView('grid')">Card</button>
+        <button class="view-btn" onclick="setFishView('table')">Table</button>
+      </div>
+
+      <div id="sortFishContainer" class="sort-controls" style="display: none;">
+        <span class="sort-label">Sort:</span>
+        <select class="sort-select" id="fishSort" onchange="renderFish()">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="season">Season</option>
+          <option value="price-asc">Price (↑)</option>
+          <option value="price-desc">Price (↓)</option>
+          <option value="difficulty-asc">Difficulty (↑)</option>
+        </select>
+      </div>
+
+      <div id="fishContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- MINING SECTION -->
+  <div id="mining" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="mineSearch" placeholder="Search items..." />
+      
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterMineLoc('all', this)">All Locations</button>
+        <button class="filter-btn" onclick="filterMineLoc('mines', this)">Standard Mines</button>
+        <button class="filter-btn" onclick="filterMineLoc('skull', this)">Skull Cavern</button>
+      </div>
+
+      <div class="view-controls">
+        <span class="view-label">View:</span>
+        <button class="view-btn active" onclick="setMineView('grid')">Card</button>
+        <button class="view-btn" onclick="setMineView('table')">Table</button>
+      </div>
+
+      <div id="sortMineContainer" class="sort-controls" style="display: none;">
+        <span class="sort-label">Sort:</span>
+        <select class="sort-select" id="mineSort" onchange="renderMine()">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="level-asc">Level (↑)</option>
+          <option value="level-desc">Level (↓)</option>
+          <option value="price-desc">Price (↓)</option>
+        </select>
+      </div>
+
+      <div id="mineContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- SKILLS SECTION -->
+  <div id="skills" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="skillSearch" placeholder="Search skills..." />
+      <div id="skillsContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- ANIMALS SECTION -->
+  <div id="animals" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="animalSearch" placeholder="Search animals..." />
+      <div id="animalsContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- MARRIAGE SECTION -->
+  <div id="marriage" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="marriageSearch" placeholder="Search spouses..." />
+      <div id="marriageContainer" class="npcs-grid"></div>
+    </div>
+  </div>
+
+  <!-- BUNDLES SECTION -->
+  <div id="bundles" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="bundleSearch" placeholder="Search bundles..." />
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterBundleSeason('all', this)">All Seasons</button>
+        <button class="filter-btn" onclick="filterBundleSeason('spring', this)">Spring</button>
+        <button class="filter-btn" onclick="filterBundleSeason('summer', this)">Summer</button>
+        <button class="filter-btn" onclick="filterBundleSeason('fall', this)">Fall</button>
+        <button class="filter-btn" onclick="filterBundleSeason('winter', this)">Winter</button>
+      </div>
+      <div id="bundlesContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- FESTIVALS SECTION -->
+  <div id="festivals" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="festivalSearch" placeholder="Search festivals..." />
+      <div id="festivalsContainer" class="crops-grid"></div>
+    </div>
+  </div>
+
+  <!-- SECRET NOTES SECTION -->
+  <div id="secrets" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="secretSearch" placeholder="Search notes..." />
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterSecretType('all', this)">All Types</button>
+        <button class="filter-btn" onclick="filterSecretType('gift', this)">Gift Hints</button>
+        <button class="filter-btn" onclick="filterSecretType('quest', this)">Quests</button>
+        <button class="filter-btn" onclick="filterSecretType('treasure', this)">Treasure</button>
+        <button class="filter-btn" onclick="filterSecretType('location', this)">Locations</button>
+      </div>
+      <div id="secretsContainer" class="crops-grid"></div>
+    </div>
+  </div>
+  <div id="npcs" class="section">
+    <div class="card">
+      <input type="text" class="search-box" id="npcSearch" placeholder="Search NPCs..." />
+      <div id="npcsContainer" class="npcs-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON MODAL -->
+<div id="comparisonModal" class="comparison-modal" onclick="closeComparison(event)">
+  <div class="comparison-content" onclick="event.stopPropagation()">
+    <button class="comparison-close" onclick="closeComparison()">×</button>
+    <div class="comparison-title">Compare Items</div>
+    <div id="comparisonContainer" class="comparison-grid"></div>
+    <button class="comparison-clear" onclick="clearComparison()">Clear All</button>
+  </div>
+</div>
+
+<script>
+// Theme Toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  html.classList.toggle('dark-mode');
+  localStorage.setItem('theme', html.classList.contains('dark-mode') ? 'dark' : 'light');
+  updateThemeIcon();
+}
+
+function updateThemeIcon() {
+  const btn = document.querySelector('.theme-toggle');
+  const isDark = document.documentElement.classList.contains('dark-mode');
+  btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+  updateThemeIcon();
+});
+
+// ===== CROPS DATA =====
+const cropsData = [
+  { name: 'Parsnip', seasons: ['spring'], seedCost: 10, growTime: 4, regrowth: 0, rawPrice: 35, jarPrice: 80, kegPrice: 105 },
+  { name: 'Cauliflower', seasons: ['spring'], seedCost: 80, growTime: 12, regrowth: 0, rawPrice: 175, jarPrice: 400, kegPrice: 393 },
+  { name: 'Potato', seasons: ['spring'], seedCost: 50, growTime: 6, regrowth: 0, rawPrice: 80, jarPrice: 180, kegPrice: 150 },
+  { name: 'Strawberry', seasons: ['spring'], seedCost: 100, growTime: 8, regrowth: 4, rawPrice: 120, jarPrice: 290, kegPrice: 360 },
+  { name: 'Melon', seasons: ['summer'], seedCost: 80, growTime: 12, regrowth: 0, rawPrice: 250, jarPrice: 565, kegPrice: 750 },
+  { name: 'Tomato', seasons: ['summer'], seedCost: 50, growTime: 11, regrowth: 3, rawPrice: 60, jarPrice: 155, kegPrice: 180 },
+  { name: 'Corn', seasons: ['summer', 'fall'], seedCost: 150, growTime: 14, regrowth: 4, rawPrice: 50, jarPrice: 150, kegPrice: 112 },
+  { name: 'Blueberry', seasons: ['summer'], seedCost: 80, growTime: 13, regrowth: 4, rawPrice: 50, jarPrice: 150, kegPrice: 150 },
+  { name: 'Cranberry', seasons: ['fall'], seedCost: 240, growTime: 7, regrowth: 5, rawPrice: 75, jarPrice: 200, kegPrice: 225 },
+  { name: 'Pumpkin', seasons: ['fall'], seedCost: 100, growTime: 13, regrowth: 0, rawPrice: 320, jarPrice: 720, kegPrice: 720 },
+  { name: 'Yam', seasons: ['fall'], seedCost: 60, growTime: 10, regrowth: 0, rawPrice: 160, jarPrice: 370, kegPrice: 360 },
+  { name: 'Winter Seed', seasons: ['winter'], seedCost: 30, growTime: 7, regrowth: 0, rawPrice: 50, jarPrice: 100, kegPrice: 150 },
+];
+
+// ===== FISHING DATA =====
+const fishData = [
+  { name: 'Anchovy', seasons: ['spring', 'fall', 'winter'], location: 'Ocean', time: '6am-12pm', difficulty: 'Easy', price: 30 },
+  { name: 'Catfish', seasons: ['spring', 'summer', 'fall'], location: 'River (Rain)', time: '12am-12pm', difficulty: 'Easy', price: 200 },
+  { name: 'Flounder', seasons: ['spring', 'summer'], location: 'Ocean', time: '8am-4pm', difficulty: 'Easy', price: 100 },
+  { name: 'Halibut', seasons: ['spring', 'fall', 'winter'], location: 'Ocean', time: '12am-4pm', difficulty: 'Easy', price: 80 },
+  { name: 'Herring', seasons: ['winter'], location: 'Ocean', time: '12am-4pm', difficulty: 'Easy', price: 40 },
+  { name: 'Largemouth Bass', seasons: ['spring', 'summer', 'fall'], location: 'Lake', time: '6am-10am, 7pm-2am', difficulty: 'Medium', price: 100 },
+  { name: 'Eel', seasons: ['spring', 'fall', 'summer'], location: 'River (Rain)', time: '4pm-2am', difficulty: 'Medium', price: 85 },
+  { name: 'Salmon', seasons: ['fall'], location: 'River', time: '12am-7pm', difficulty: 'Medium', price: 75 },
+  { name: 'Octopus', seasons: ['summer'], location: 'Ocean', time: '6am-1pm', difficulty: 'Hard', price: 150 },
+  { name: 'Red Snapper', seasons: ['summer', 'fall'], location: 'Ocean', time: '12am-4pm', difficulty: 'Easy', price: 38 },
+  { name: 'Pufferfish', seasons: ['summer'], location: 'Ocean', time: '12pm-4pm', difficulty: 'Hard', price: 200 },
+  { name: 'Walleye', seasons: ['fall', 'winter'], location: 'Lake (Rain)', time: '12am-4pm', difficulty: 'Medium', price: 105 },
+  { name: 'Sea Cucumber', seasons: ['fall', 'winter'], location: 'Ocean', time: '6am-7pm', difficulty: 'Easy', price: 75 },
+  { name: 'Squid', seasons: ['summer', 'fall'], location: 'Ocean', time: '6pm-2am', difficulty: 'Medium', price: 80 },
+];
+
+// ===== MINING DATA =====
+const mineData = [
+  { name: 'Copper Ore', type: 'Ore', location: 'mines', minLevel: 1, maxLevel: 40, price: 25 },
+  { name: 'Iron Ore', type: 'Ore', location: 'mines', minLevel: 41, maxLevel: 80, price: 50 },
+  { name: 'Gold Ore', type: 'Ore', location: 'skull', minLevel: 81, maxLevel: 120, price: 75 },
+  { name: 'Iridium Ore', type: 'Ore', location: 'skull', minLevel: 121, maxLevel: 999, price: 100 },
+  { name: 'Quartz', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 25 },
+  { name: 'Amethyst', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 100 },
+  { name: 'Topaz', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 80 },
+  { name: 'Jade', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 200 },
+  { name: 'Emerald', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 250 },
+  { name: 'Diamond', type: 'Gem', location: 'skull', minLevel: 81, maxLevel: 999, price: 750 },
+  { name: 'Prismatic Shard', type: 'Special', location: 'skull', minLevel: 81, maxLevel: 999, price: 999 },
+  { name: 'Frozen Tear', type: 'Gem', location: 'mines', minLevel: 1, maxLevel: 120, price: 75 },
+  { name: 'Fire Quartz', type: 'Gem', location: 'mines', minLevel: 81, maxLevel: 120, price: 150 },
+];
+
+// ===== SKILLS DATA =====
+const skillsData = [
+  { 
+    name: 'Farming',
+    description: 'Increases crop quality and growth',
+    level5: 'Sprinkler coverage increases by 4',
+    level5Prof: null,
+    level10Path1: 'Rancher - Animal products quality +20%',
+    level10Path1Desc: 'Milk, eggs, and wool sell for more. Higher quality animal products.',
+    level10Path2: 'Tiller - Crop prices +10%',
+    level10Path2Desc: 'Your crops sell for more. Better profit from harvests.'
+  },
+  { 
+    name: 'Foraging',
+    description: 'Increases foraged item quality',
+    level5: 'Forage items appear more frequently',
+    level5Prof: null,
+    level10Path1: 'Botanist - All foraged items are gold quality',
+    level10Path1Desc: 'Every foraged item becomes gold quality automatically.',
+    level10Path2: 'Gatherer - Foraging sells for +20%',
+    level10Path2Desc: 'Foraged items sell for 20% more money.'
+  },
+  { 
+    name: 'Mining',
+    description: 'Increases mining speed and ore yield',
+    level5: 'Pickaxe breaks rocks faster',
+    level5Prof: null,
+    level10Path1: 'Miner - Ore yield +1 per rock',
+    level10Path1Desc: 'You get an extra ore from each rock you break.',
+    level10Path2: 'Geologist - Gems appear more often',
+    level10Path2Desc: 'Gems are more common in nodes. Higher chance of finding them.'
+  },
+  { 
+    name: 'Combat',
+    description: 'Increases weapon damage and health',
+    level5: 'Max health +25',
+    level5Prof: null,
+    level10Path1: 'Fighter - Weapon damage +10%',
+    level10Path1Desc: 'Your weapons deal 10% more damage. Better in combat.',
+    level10Path2: 'Scout - Critical strike chance +50%',
+    level10Path2Desc: 'You crit more often. Crits deal 2x damage.'
+  },
+  { 
+    name: 'Fishing',
+    description: 'Increases catch rate and fish quality',
+    level5: 'Fishing bar gets 3 extra pixels',
+    level5Prof: null,
+    level10Path1: 'Fisher - Fish sell for +25%',
+    level10Path1Desc: 'All caught fish sell for 25% more money.',
+    level10Path2: 'Angler - Legendary fish appear more often',
+    level10Path2Desc: 'Legendary fish have higher spawn chance. Find them faster.'
+  },
+];
+
+// ===== ANIMALS DATA =====
+const animalsData = [
+  { 
+    name: 'Chicken',
+    product: 'Egg',
+    happiness: 'Petted daily',
+    price: '800g',
+    productPrice: '10g-30g',
+    notes: 'Can become brown or white chicken'
+  },
+  { 
+    name: 'Cow',
+    product: 'Milk',
+    happiness: 'Petted daily',
+    price: '1500g',
+    productPrice: '125g-400g',
+    notes: 'Produce better quality with happiness'
+  },
+  { 
+    name: 'Goat',
+    product: 'Goat Milk',
+    happiness: 'Petted daily',
+    price: '1000g',
+    productPrice: '75g-250g',
+    notes: 'Unlock at 6 heart friendship level'
+  },
+  { 
+    name: 'Sheep',
+    product: 'Wool',
+    happiness: 'Petted daily',
+    price: '1000g',
+    productPrice: '115g-360g',
+    notes: 'Wool grows back seasonally'
+  },
+  { 
+    name: 'Pig',
+    product: 'Truffle',
+    happiness: 'Petted daily',
+    price: '1600g',
+    productPrice: '625g-2250g',
+    notes: 'Must reach 9 hearts to produce'
+  },
+  { 
+    name: 'Duck',
+    product: 'Duck Egg',
+    happiness: 'Petted daily',
+    price: '1200g',
+    productPrice: '45g-140g',
+    notes: 'Unlock at Big Coop'
+  },
+  { 
+    name: 'Rabbit',
+    product: 'Wool',
+    happiness: 'Petted daily',
+    price: '1200g',
+    productPrice: '115g-360g',
+    notes: 'Unlock at Big Coop'
+  },
+  { 
+    name: 'Horse',
+    product: 'Companionship',
+    happiness: 'Petted daily',
+    price: '1500g',
+    productPrice: 'N/A',
+    notes: 'Increases movement speed'
+  },
+];
+
+// ===== NPCs DATA =====
+const npcsData = [
+  { name: 'Abigail', birthday: 'Fall 22', loves: ['Amethyst', 'Chocolate Cake', 'Spicy Eel'], likes: ['Blackberry', 'Daffodil'] },
+  { name: 'Alex', birthday: 'Summer 13', loves: ['Complete Breakfast', 'Fried Hashbrowns'], likes: ['Bread', 'Pancakes'] },
+  { name: 'Elliott', birthday: 'Winter 13', loves: ['Crab Cakes', 'Pomegranate'], likes: ['Any Flower', 'Duck Feather'] },
+  { name: 'Haley', birthday: 'Spring 14', loves: ['Diamond', 'Pink Cake'], likes: ['Cheese', 'Gold Bar'] },
+  { name: 'Leah', birthday: 'Winter 23', loves: ['Mushroom Salad', 'Goat Cheese'], likes: ['Salad', 'Wood'] },
+  { name: 'Maru', birthday: 'Summer 10', loves: ['Gold Bar', 'Iron Bar'], likes: ['Banana', 'Cookie'] },
+  { name: 'Penny', birthday: 'Winter 26', loves: ['Diamond', 'Melon'], likes: ['Daffodil', 'Parsnip'] },
+  { name: 'Sebastian', birthday: 'Winter 10', loves: ['Frozen Tear', 'Sashimi'], likes: ['Amethyst', 'Pumpkin Soup'] },
+  { name: 'Shane', birthday: 'Winter 20', loves: ['Beer', 'Pizza'], likes: ['Cactus Fruit', 'Salad'] },
+  { name: 'Gus', birthday: 'Fall 8', loves: ['Diamond', 'Orange'], likes: ['Cheese', 'Gold Bar'] },
+];
+
+// ===== MARRIAGE DATA =====
+const marriageData = [
+  { name: 'Abigail', portrait: '💜', hearts: '8 hearts', gift: 'Flute Instrument', special: 'Loves the flute - plays it daily in her room' },
+  { name: 'Penny', portrait: '🧡', hearts: '8 hearts', gift: 'Pendant Amulet', special: 'Wears amulet after marriage - cares for Jas & Vincent' },
+  { name: 'Haley', portrait: '💛', hearts: '8 hearts', gift: 'Diamond Ring', special: 'Changes hairstyle after marriage' },
+  { name: 'Leah', portrait: '🤎', hearts: '8 hearts', gift: 'Wooden Ring', special: 'Builds a wooden cabin - becomes more independent' },
+  { name: 'Maru', portrait: '💙', hearts: '8 hearts', gift: 'Diamond Ring', special: 'Continues her gadget inventions after marriage' },
+  { name: 'Alex', portrait: '💚', hearts: '8 hearts', gift: 'Golden Ring', special: 'Pursues football dreams but stays committed' },
+  { name: 'Elliott', portrait: '❤️', hearts: '8 hearts', gift: 'Diamond Ring', special: 'Writes novels - becomes published author' },
+  { name: 'Sebastian', portrait: '🖤', hearts: '8 hearts', gift: 'Diamond Ring', special: 'Still rides motorcycle - stays mysterious' },
+  { name: 'Shane', portrait: '💙', hearts: '8 hearts', gift: 'Diamond Ring', special: 'Overcomes depression with your support' },
+  { name: 'Gus', portrait: '🤎', hearts: '8 hearts (Roommate)', gift: 'Diamond Ring', special: 'Can marry if chosen - stays at Saloon' },
+];
+
+// ===== BUNDLES DATA =====
+const bundlesData = [
+  { name: 'Spring Crops Bundle', season: 'spring', items: ['Parsnip', 'Cauliflower', 'Potato'], reward: '50g + Scarecrow Recipe' },
+  { name: 'Spring Foraging Bundle', season: 'spring', items: ['Spring Forageables (Pick 4)', 'Wild Seeds'], reward: '20g + Spring Seeds Recipe' },
+  { name: 'Spring Pantry Bundle', season: 'spring', items: ['Egg', 'Milk', 'Wool'], reward: '30g + Chest Recipe' },
+  { name: 'Summer Crops Bundle', season: 'summer', items: ['Tomato', 'Pepper', 'Radish'], reward: '50g + Rare Seeds Recipe' },
+  { name: 'Summer Foraging Bundle', season: 'summer', items: ['Summer Forageables (Pick 4)', 'Rainbow Shell'], reward: '20g + Summer Seeds' },
+  { name: 'Summer Pantry Bundle', season: 'summer', items: ['Cheese', 'Gold Bar', 'Rare Seed'], reward: '30g + Furnace Recipe' },
+  { name: 'Fall Crops Bundle', season: 'fall', items: ['Corn', 'Pumpkin', 'Cranberry'], reward: '50g + Silo Recipe' },
+  { name: 'Fall Foraging Bundle', season: 'fall', items: ['Fall Forageables (Pick 4)', 'Chanterelle'], reward: '20g + Fall Seeds' },
+  { name: 'Fall Pantry Bundle', season: 'fall', items: ['Pumpkin Soup', 'Cranberry Sauce'], reward: '30g + Preserves Jar Recipe' },
+  { name: 'Winter Seeds Bundle', season: 'winter', items: ['Winter Seed x10', 'Snow Yam', 'Winter Forageables'], reward: '50g + Greenhouse Access' },
+];
+
+// ===== FESTIVALS DATA =====
+const festivalsData = [
+  { name: 'Spring Festival', date: 'Spring 13', time: '9am-2pm', location: 'Town Square', highlights: 'Egg Hunt, Dancing' },
+  { name: 'Luau', date: 'Summer 11', time: '9am-2pm', location: 'Beach', highlights: 'Potluck, Swimming' },
+  { name: 'Dance of Moonlight Jellies', date: 'Summer 28', time: '10pm-2am', location: 'Beach', highlights: 'Dancing, Jellies' },
+  { name: 'Stardew Valley Fair', date: 'Fall 16', time: '9am-4pm', location: 'Fairgrounds', highlights: 'Grange Display, Games' },
+  { name: 'Spirits Eve', date: 'Fall 27', time: '10pm-2am', location: 'Town Square', highlights: 'Maze, Costume Contest' },
+  { name: 'Winter Festival', date: 'Winter 8', time: '10am-2pm', location: 'Town Square', highlights: 'Ice Festival, Gifts' },
+  { name: 'Night Market', date: 'Winter 15-17', time: '5pm-2am', location: 'Beach', highlights: 'Shopping, Fishing' },
+  { name: 'Winter Star Gala', date: 'Winter 25', time: '9pm-2am', location: 'Town Hall', highlights: 'Dancing, Dinner' },
+];
+
+// ===== SECRET NOTES DATA =====
+const secretNotesData = [
+  { number: 1, type: 'gift', title: 'Note 1', content: 'Abigail loves the flute. She plays it daily in her room. Give her one if you want to win her heart.' },
+  { number: 2, type: 'gift', title: 'Note 2', content: 'Haley loves diamonds. The way to this girl\'s heart is through the highest quality gems.' },
+  { number: 3, type: 'gift', title: 'Note 3', content: 'Leah enjoys gifts made from wood. Show her your craftsmanship!' },
+  { number: 4, type: 'gift', title: 'Note 4', content: 'Maru is impressed by metal bars. Golden ones especially catch her eye.' },
+  { number: 5, type: 'gift', title: 'Note 5', content: 'Penny loves daffodils. These yellow flowers brighten up any room.' },
+  { number: 6, type: 'gift', title: 'Note 6', content: 'Sebastian likes frozen tears. Found deep in the mines.' },
+  { number: 7, type: 'gift', title: 'Note 7', content: 'Elliott adores pomegranates. A fruit worthy of a poet.' },
+  { number: 8, type: 'gift', title: 'Note 8', content: 'Shane loves beer and peppers. And pizza on his birthday.' },
+  { number: 9, type: 'gift', title: 'Note 9', content: 'Alex loves pizza above all else. He\'ll become obsessed with you!' },
+  { number: 10, type: 'quest', title: 'Note 10', content: 'A strange message. "The old mariner lives on the beach. He has secrets."' },
+  { number: 11, type: 'treasure', title: 'Note 11', content: 'A map showing coordinates. "X marks the spot beneath the old tree."' },
+  { number: 12, type: 'location', title: 'Note 12', content: 'Instructions to a hidden area: "West of the farm, beyond the mountains, there\'s an island."' },
+  { number: 13, type: 'treasure', title: 'Note 13', content: 'Golden chest location clue. "In the mines, level 80 floor."' },
+  { number: 14, type: 'quest', title: 'Note 14', content: 'A riddle: "What hides in moonlight but appears in darkness?"' },
+  { number: 15, type: 'location', title: 'Note 15', content: 'Secret room hint: "Behind the waterfall in the mines lies ancient gold."' },
+  { number: 16, type: 'treasure', title: 'Note 16', content: 'Chest location: "Skull Cavern floor 120 holds the rarest treasure."' },
+  { number: 17, type: 'quest', title: 'Note 17', content: 'Task: "Help the mysterious person at the beach with three tasks."' },
+  { number: 18, type: 'location', title: 'Note 18', content: 'Portal hint: "The desert holds a magical gateway."' },
+  { number: 19, type: 'treasure', title: 'Note 19', content: 'Item location: "A legendary weapon sleeps in Skull Cavern\'s depths."' },
+  { number: 20, type: 'quest', title: 'Note 20', content: 'Strange writing: "The person in the shadows seeks a cure..."' },
+  { number: 21, type: 'location', title: 'Note 21', content: 'Secret farm area: "Build a cabin on the island to the west."' },
+  { number: 22, type: 'treasure', title: 'Note 22', content: 'Hidden stash: "In the volcano, the hottest spot holds cool rewards."' },
+  { number: 23, type: 'quest', title: 'Note 23', content: 'Cryptic clue: "The spirits of the forest whisper at night."' },
+  { number: 24, type: 'location', title: 'Note 24', content: 'Dungeon hint: "Ancient remains sleep beneath the island."' },
+  { number: 25, type: 'treasure', title: 'Note 25', content: 'Item guide: "Combine ingredients to forge legendary items."' },
+  { number: 26, type: 'quest', title: 'Note 26', content: 'Task: "Complete the bundles to unlock something special."' },
+  { number: 27, type: 'treasure', title: 'Note 27', content: 'Final secret: "The valley has more mysteries than you can imagine. Keep exploring!"' },
+];
+
+let currentSeason = 'all';
+let cropView = 'grid';
+let selectedCrops = [];
+let currentFishSeason = 'all';
+let fishView = 'grid';
+let currentMineLoc = 'all';
+let mineView = 'grid';
+let currentBundleSeason = 'all';
+let currentSecretType = 'all';
+
+// TAB SWITCHING
+function switchTab(tabName) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  
+  document.getElementById(tabName).classList.add('active');
+  event.target.classList.add('active');
+
+  if (tabName === 'crops') renderCrops();
+  else if (tabName === 'fishing') renderFish();
+  else if (tabName === 'mining') renderMine();
+  else if (tabName === 'skills') renderSkills();
+  else if (tabName === 'animals') renderAnimals();
+  else if (tabName === 'marriage') renderMarriage();
+  else if (tabName === 'bundles') renderBundles();
+  else if (tabName === 'festivals') renderFestivals();
+  else if (tabName === 'secrets') renderSecrets();
+  else if (tabName === 'npcs') renderNPCs();
+}
+
+// ===== CROPS FUNCTIONS =====
+function filterSeason(season, btn) {
+  currentSeason = season;
+  document.querySelectorAll('#crops .filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderCrops();
+}
+
+function setCropView(view) {
+  cropView = view;
+  const sortContainer = document.getElementById('sortCropContainer');
+  
+  document.querySelectorAll('#crops .view-btn').forEach(el => {
+    if (el.textContent.toLowerCase().includes(view)) {
+      el.classList.add('active');
+    } else if (!el.id) {
+      el.classList.remove('active');
+    }
+  });
+  
+  if (sortContainer) {
+    sortContainer.style.display = view === 'table' ? 'flex' : 'none';
+  }
+  
+  renderCrops();
+}
+
+function sortCrops(filtered) {
+  const sortValue = document.getElementById('cropSort')?.value || 'name-asc';
+  const sorted = [...filtered];
+
+  switch(sortValue) {
+    case 'name-asc':
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case 'name-desc':
+      sorted.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case 'season':
+      sorted.sort((a, b) => a.seasons[0].localeCompare(b.seasons[0]));
+      break;
+    case 'seedcost-asc':
+      sorted.sort((a, b) => a.seedCost - b.seedCost);
+      break;
+    case 'seedcost-desc':
+      sorted.sort((a, b) => b.seedCost - a.seedCost);
+      break;
+    case 'growtime-asc':
+      sorted.sort((a, b) => a.growTime - b.growTime);
+      break;
+    case 'growtime-desc':
+      sorted.sort((a, b) => b.growTime - a.growTime);
+      break;
+    case 'rawprice-desc':
+      sorted.sort((a, b) => b.rawPrice - a.rawPrice);
+      break;
+    case 'kegprice-desc':
+      sorted.sort((a, b) => (b.kegPrice || 0) - (a.kegPrice || 0));
+      break;
+  }
+  
+  return sorted;
+}
+
+function toggleCropComparison(cropName) {
+  const index = selectedCrops.indexOf(cropName);
+  if (index > -1) {
+    selectedCrops.splice(index, 1);
+  } else {
+    if (selectedCrops.length < 4) {
+      selectedCrops.push(cropName);
+    }
+  }
+  updateCompareBtn();
+  renderCrops();
+}
+
+function updateCompareBtn() {
+  const btn = document.getElementById('compareBtn');
+  if (btn) {
+    btn.textContent = `Compare (${selectedCrops.length}/4)`;
+  }
+}
+
+function openComparison() {
+  if (selectedCrops.length === 0) {
+    alert('Please select at least 1 item to compare');
+    return;
+  }
+  renderComparison();
+  document.getElementById('comparisonModal').classList.add('active');
+}
+
+function closeComparison(e) {
+  if (e && e.target.id !== 'comparisonModal') return;
+  document.getElementById('comparisonModal').classList.remove('active');
+}
+
+function clearComparison() {
+  selectedCrops = [];
+  updateCompareBtn();
+  renderCrops();
+  closeComparison();
+}
+
+function renderComparison() {
+  const container = document.getElementById('comparisonContainer');
+  const selected = cropsData.filter(c => selectedCrops.includes(c.name));
+
+  container.innerHTML = selected.map(crop => `
+    <div class="comparison-item">
+      <div class="comparison-item-name">${crop.name}</div>
+      <div class="comparison-stat">
+        <span class="comparison-label">Season</span>
+        <span class="comparison-value">${crop.seasons.join(', ')}</span>
+      </div>
+      <div class="comparison-stat">
+        <span class="comparison-label">Seed Cost</span>
+        <span class="comparison-value">${crop.seedCost}g</span>
+      </div>
+      <div class="comparison-stat">
+        <span class="comparison-label">Grow Time</span>
+        <span class="comparison-value">${crop.growTime}d</span>
+      </div>
+      <div class="comparison-stat">
+        <span class="comparison-label">Raw Price</span>
+        <span class="comparison-value">${crop.rawPrice}g</span>
+      </div>
+      ${crop.jarPrice ? `<div class="comparison-stat">
+        <span class="comparison-label">Jar</span>
+        <span class="comparison-value">${crop.jarPrice}g</span>
+      </div>` : ''}
+      ${crop.kegPrice ? `<div class="comparison-stat">
+        <span class="comparison-label">Keg</span>
+        <span class="comparison-value">${crop.kegPrice}g</span>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderCrops() {
+  const search = document.getElementById('cropSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('cropsContainer');
+  
+  let filtered = cropsData.filter(crop => {
+    const matchesSearch = crop.name.toLowerCase().includes(search);
+    const matchesSeason = currentSeason === 'all' || crop.seasons.includes(currentSeason);
+    return matchesSearch && matchesSeason;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No crops found</div></div>';
+    return;
+  }
+
+  if (cropView === 'table') {
+    const sorted = sortCrops(filtered);
+    renderCropsTable(sorted, container);
+  } else {
+    renderCropsGrid(filtered, container);
+  }
+}
+
+function renderCropsGrid(filtered, container) {
+  container.className = 'crops-grid';
+  container.innerHTML = filtered.map(crop => `
+    <div class="crop-card">
+      <div class="crop-name">${crop.name}</div>
+      <span class="crop-season">${crop.seasons.join(', ')}</span>
+      <div class="crop-stat">
+        <span class="crop-label">Seed</span>
+        <span class="crop-value">${crop.seedCost}g</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Grow</span>
+        <span class="crop-value">${crop.growTime}d</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Price</span>
+        <span class="crop-value">${crop.rawPrice}g</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Jar</span>
+        <span class="crop-value">${crop.jarPrice}g</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCropsTable(filtered, container) {
+  container.className = '';
+  container.innerHTML = `
+    <table class="crops-table">
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Season</th>
+          <th>Seed</th>
+          <th>Grow</th>
+          <th>Price</th>
+          <th>Jar</th>
+          <th>Keg</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(crop => `
+          <tr>
+            <td>${crop.name}</td>
+            <td>${crop.seasons.join(', ')}</td>
+            <td>${crop.seedCost}g</td>
+            <td>${crop.growTime}d</td>
+            <td>${crop.rawPrice}g</td>
+            <td>${crop.jarPrice}g</td>
+            <td>${crop.kegPrice}g</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ===== FISHING FUNCTIONS =====
+function filterFishSeason(season, btn) {
+  currentFishSeason = season;
+  document.querySelectorAll('#fishing .filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderFish();
+}
+
+function setFishView(view) {
+  fishView = view;
+  const sortContainer = document.getElementById('sortFishContainer');
+  
+  document.querySelectorAll('#fishing .view-btn').forEach(el => {
+    if (el.textContent.toLowerCase().includes(view)) {
+      el.classList.add('active');
+    } else {
+      el.classList.remove('active');
+    }
+  });
+  
+  if (sortContainer) {
+    sortContainer.style.display = view === 'table' ? 'flex' : 'none';
+  }
+  
+  renderFish();
+}
+
+function sortFish(filtered) {
+  const sortValue = document.getElementById('fishSort')?.value || 'name-asc';
+  const sorted = [...filtered];
+
+  switch(sortValue) {
+    case 'name-asc':
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case 'name-desc':
+      sorted.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case 'season':
+      sorted.sort((a, b) => a.seasons[0].localeCompare(b.seasons[0]));
+      break;
+    case 'price-asc':
+      sorted.sort((a, b) => a.price - b.price);
+      break;
+    case 'price-desc':
+      sorted.sort((a, b) => b.price - a.price);
+      break;
+    case 'difficulty-asc':
+      const diffOrder = { 'Easy': 0, 'Medium': 1, 'Hard': 2 };
+      sorted.sort((a, b) => (diffOrder[a.difficulty] || 0) - (diffOrder[b.difficulty] || 0));
+      break;
+  }
+  
+  return sorted;
+}
+
+function renderFish() {
+  const search = document.getElementById('fishSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('fishContainer');
+  
+  let filtered = fishData.filter(fish => {
+    const matchesSearch = fish.name.toLowerCase().includes(search);
+    const matchesSeason = currentFishSeason === 'all' || fish.seasons.includes(currentFishSeason);
+    return matchesSearch && matchesSeason;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No fish found</div></div>';
+    return;
+  }
+
+  if (fishView === 'table') {
+    const sorted = sortFish(filtered);
+    renderFishTable(sorted, container);
+  } else {
+    renderFishGrid(filtered, container);
+  }
+}
+
+function renderFishGrid(filtered, container) {
+  container.className = 'crops-grid';
+  container.innerHTML = filtered.map(fish => `
+    <div class="crop-card">
+      <div class="crop-name">${fish.name}</div>
+      <span class="crop-season">${fish.seasons.join(', ')}</span>
+      <div class="crop-stat">
+        <span class="crop-label">Location</span>
+        <span class="crop-value">${fish.location}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Time</span>
+        <span class="crop-value">${fish.time}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Difficulty</span>
+        <span class="crop-value">${fish.difficulty}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Price</span>
+        <span class="crop-value">${fish.price}g</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFishTable(filtered, container) {
+  container.className = '';
+  container.innerHTML = `
+    <table class="crops-table">
+      <thead>
+        <tr>
+          <th>Fish</th>
+          <th>Season</th>
+          <th>Location</th>
+          <th>Time</th>
+          <th>Difficulty</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(fish => `
+          <tr>
+            <td>${fish.name}</td>
+            <td>${fish.seasons.join(', ')}</td>
+            <td>${fish.location}</td>
+            <td>${fish.time}</td>
+            <td>${fish.difficulty}</td>
+            <td>${fish.price}g</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ===== MINING FUNCTIONS =====
+function filterMineLoc(loc, btn) {
+  currentMineLoc = loc;
+  document.querySelectorAll('#mining .filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderMine();
+}
+
+function setMineView(view) {
+  mineView = view;
+  const sortContainer = document.getElementById('sortMineContainer');
+  
+  document.querySelectorAll('#mining .view-btn').forEach(el => {
+    if (el.textContent.toLowerCase().includes(view)) {
+      el.classList.add('active');
+    } else {
+      el.classList.remove('active');
+    }
+  });
+  
+  if (sortContainer) {
+    sortContainer.style.display = view === 'table' ? 'flex' : 'none';
+  }
+  
+  renderMine();
+}
+
+function sortMine(filtered) {
+  const sortValue = document.getElementById('mineSort')?.value || 'name-asc';
+  const sorted = [...filtered];
+
+  switch(sortValue) {
+    case 'name-asc':
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case 'name-desc':
+      sorted.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case 'level-asc':
+      sorted.sort((a, b) => a.minLevel - b.minLevel);
+      break;
+    case 'level-desc':
+      sorted.sort((a, b) => b.maxLevel - a.maxLevel);
+      break;
+    case 'price-desc':
+      sorted.sort((a, b) => b.price - a.price);
+      break;
+  }
+  
+  return sorted;
+}
+
+function renderMine() {
+  const search = document.getElementById('mineSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('mineContainer');
+  
+  let filtered = mineData.filter(item => {
+    const matchesSearch = item.name.toLowerCase().includes(search);
+    const matchesLoc = currentMineLoc === 'all' || item.location === currentMineLoc;
+    return matchesSearch && matchesLoc;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No items found</div></div>';
+    return;
+  }
+
+  if (mineView === 'table') {
+    const sorted = sortMine(filtered);
+    renderMineTable(sorted, container);
+  } else {
+    renderMineGrid(filtered, container);
+  }
+}
+
+function renderMineGrid(filtered, container) {
+  container.className = 'crops-grid';
+  container.innerHTML = filtered.map(item => `
+    <div class="crop-card">
+      <div class="crop-name">${item.name}</div>
+      <span class="crop-season">${item.type}</span>
+      <div class="crop-stat">
+        <span class="crop-label">Level</span>
+        <span class="crop-value">${item.minLevel} - ${item.maxLevel}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Location</span>
+        <span class="crop-value">${item.location === 'mines' ? 'Standard' : 'Skull Cavern'}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Price</span>
+        <span class="crop-value">${item.price}g</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMineTable(filtered, container) {
+  container.className = '';
+  container.innerHTML = `
+    <table class="crops-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Type</th>
+          <th>Level</th>
+          <th>Location</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(item => `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.type}</td>
+            <td>${item.minLevel} - ${item.maxLevel}</td>
+            <td>${item.location === 'mines' ? 'Standard' : 'Skull Cavern'}</td>
+            <td>${item.price}g</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ===== SKILLS FUNCTIONS =====
+function renderSkills() {
+  const search = document.getElementById('skillSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('skillsContainer');
+  
+  let filtered = skillsData.filter(skill =>
+    skill.name.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No skills found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(skill => `
+    <div class="crop-card" style="grid-column: 1 / -1;">
+      <div class="crop-name">${skill.name}</div>
+      <div class="crop-stat">
+        <span class="crop-label">Description</span>
+        <span class="crop-value" style="color: var(--text-secondary);">${skill.description}</span>
+      </div>
+      
+      <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+        <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 8px;">Level 5 Milestone</div>
+        <div style="background: var(--bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--accent); font-size: 13px; color: var(--text-primary); margin-bottom: 16px;">
+          ${skill.level5}
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <div style="font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 8px;">Path 1 @ Level 10</div>
+          <div style="background: var(--bg-tertiary); padding: 12px; border-radius: 6px; border: 1px solid var(--border);">
+            <div style="font-weight: 600; color: var(--accent); margin-bottom: 6px; font-size: 13px;">${skill.level10Path1}</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">${skill.level10Path1Desc}</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 8px;">Path 2 @ Level 10</div>
+          <div style="background: var(--bg-tertiary); padding: 12px; border-radius: 6px; border: 1px solid var(--border);">
+            <div style="font-weight: 600; color: var(--accent); margin-bottom: 6px; font-size: 13px;">${skill.level10Path2}</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">${skill.level10Path2Desc}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== ANIMALS FUNCTIONS =====
+function renderAnimals() {
+  const search = document.getElementById('animalSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('animalsContainer');
+  
+  let filtered = animalsData.filter(animal =>
+    animal.name.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No animals found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(animal => `
+    <div class="crop-card">
+      <div class="crop-name">${animal.name}</div>
+      <div class="crop-stat">
+        <span class="crop-label">Product</span>
+        <span class="crop-value">${animal.product}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Price</span>
+        <span class="crop-value">${animal.price}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Product $</span>
+        <span class="crop-value">${animal.productPrice}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Care</span>
+        <span class="crop-value">${animal.happiness}</span>
+      </div>
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-secondary);">
+        ${animal.notes}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== NPC FUNCTIONS =====
+function renderNPCs() {
+  const search = document.getElementById('npcSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('npcsContainer');
+  
+  let filtered = npcsData.filter(npc => 
+    npc.name.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No NPCs found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(npc => `
+    <div class="npc-card">
+      <div class="npc-header">
+        <div class="npc-name">${npc.name}</div>
+        <div class="npc-info">📅 ${npc.birthday}</div>
+      </div>
+      <div class="npc-gifts">
+        <div class="gift-category">
+          <div class="gift-label">❤️ Loves</div>
+          <div class="gift-items">
+            ${npc.loves.map(item => `<span class="gift-item love">${item}</span>`).join('')}
+          </div>
+        </div>
+        <div class="gift-category">
+          <div class="gift-label">👍 Likes</div>
+          <div class="gift-items">
+            ${npc.likes.map(item => `<span class="gift-item">${item}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== MARRIAGE FUNCTIONS =====
+function renderMarriage() {
+  const search = document.getElementById('marriageSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('marriageContainer');
+  
+  let filtered = marriageData.filter(spouse =>
+    spouse.name.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No spouses found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(spouse => `
+    <div class="npc-card">
+      <div class="npc-header">
+        <div class="npc-name">${spouse.portrait} ${spouse.name}</div>
+        <div class="npc-info">💕 ${spouse.hearts}</div>
+      </div>
+      <div class="npc-gifts">
+        <div class="gift-category">
+          <div class="gift-label">Ring Gift</div>
+          <div class="gift-items">
+            <span class="gift-item love">${spouse.gift}</span>
+          </div>
+        </div>
+        <div class="gift-category">
+          <div class="gift-label">After Marriage</div>
+          <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+            ${spouse.special}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== BUNDLES FUNCTIONS =====
+function filterBundleSeason(season, btn) {
+  currentBundleSeason = season;
+  document.querySelectorAll('#bundles .filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderBundles();
+}
+
+function renderBundles() {
+  const search = document.getElementById('bundleSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('bundlesContainer');
+  
+  let filtered = bundlesData.filter(bundle => {
+    const matchesSearch = bundle.name.toLowerCase().includes(search);
+    const matchesSeason = currentBundleSeason === 'all' || bundle.season === currentBundleSeason;
+    return matchesSearch && matchesSeason;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No bundles found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(bundle => `
+    <div class="crop-card">
+      <div class="crop-name">${bundle.name}</div>
+      <span class="crop-season">${bundle.season}</span>
+      <div class="crop-stat">
+        <span class="crop-label">Items</span>
+        <span class="crop-value" style="color: var(--text-secondary); font-weight: 400;">${bundle.items.join(', ')}</span>
+      </div>
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px;">
+        <span style="color: var(--text-secondary);">Reward: </span>
+        <span style="color: var(--accent); font-weight: 600;">${bundle.reward}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== FESTIVALS FUNCTIONS =====
+function renderFestivals() {
+  const search = document.getElementById('festivalSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('festivalsContainer');
+  
+  let filtered = festivalsData.filter(festival =>
+    festival.name.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No festivals found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(festival => `
+    <div class="crop-card">
+      <div class="crop-name">${festival.name}</div>
+      <div class="crop-stat">
+        <span class="crop-label">Date</span>
+        <span class="crop-value">${festival.date}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Time</span>
+        <span class="crop-value">${festival.time}</span>
+      </div>
+      <div class="crop-stat">
+        <span class="crop-label">Location</span>
+        <span class="crop-value">${festival.location}</span>
+      </div>
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px;">
+        <span style="color: var(--text-secondary);">Highlights: </span>
+        <span style="color: var(--accent); font-weight: 600;">${festival.highlights}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== SECRET NOTES FUNCTIONS =====
+function filterSecretType(type, btn) {
+  currentSecretType = type;
+  document.querySelectorAll('#secrets .filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderSecrets();
+}
+
+function renderSecrets() {
+  const search = document.getElementById('secretSearch')?.value.toLowerCase() || '';
+  const container = document.getElementById('secretsContainer');
+  
+  let filtered = secretNotesData.filter(note => {
+    const matchesSearch = note.title.toLowerCase().includes(search) || note.content.toLowerCase().includes(search);
+    const matchesType = currentSecretType === 'all' || note.type === currentSecretType;
+    return matchesSearch && matchesType;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-text">No notes found</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(note => `
+    <div class="crop-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div class="crop-name">${note.number}</div>
+        <span class="crop-season" style="margin: 0; text-transform: capitalize;">${note.type}</span>
+      </div>
+      <div style="background: var(--bg); padding: 12px; border-radius: 6px; border-left: 3px solid var(--accent); font-size: 13px; line-height: 1.6; color: var(--text-primary); font-style: italic;">
+        "${note.content}"
+      </div>
+    </div>
+  `).join('');
+}
+
+// EVENT LISTENERS
+document.addEventListener('DOMContentLoaded', () => {
+  const cropSearchEl = document.getElementById('cropSearch');
+  const fishSearchEl = document.getElementById('fishSearch');
+  const mineSearchEl = document.getElementById('mineSearch');
+  const skillSearchEl = document.getElementById('skillSearch');
+  const animalSearchEl = document.getElementById('animalSearch');
+  const marriageSearchEl = document.getElementById('marriageSearch');
+  const bundleSearchEl = document.getElementById('bundleSearch');
+  const festivalSearchEl = document.getElementById('festivalSearch');
+  const secretSearchEl = document.getElementById('secretSearch');
+  const npcSearchEl = document.getElementById('npcSearch');
+  
+  if (cropSearchEl) cropSearchEl.addEventListener('input', renderCrops);
+  if (fishSearchEl) fishSearchEl.addEventListener('input', renderFish);
+  if (mineSearchEl) mineSearchEl.addEventListener('input', renderMine);
+  if (skillSearchEl) skillSearchEl.addEventListener('input', renderSkills);
+  if (animalSearchEl) animalSearchEl.addEventListener('input', renderAnimals);
+  if (marriageSearchEl) marriageSearchEl.addEventListener('input', renderMarriage);
+  if (bundleSearchEl) bundleSearchEl.addEventListener('input', renderBundles);
+  if (festivalSearchEl) festivalSearchEl.addEventListener('input', renderFestivals);
+  if (secretSearchEl) secretSearchEl.addEventListener('input', renderSecrets);
+  if (npcSearchEl) npcSearchEl.addEventListener('input', renderNPCs);
+
+  renderCrops();
+});
+</script>
+
+</body>
+</html>
